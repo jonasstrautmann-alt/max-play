@@ -1,0 +1,38 @@
+const games = [
+ {id:"roblox",name:"Roblox",developer:"Roblox Corporation",category:"Kreativ",price:"Kostenlos",priceType:"free",platforms:"iPhone · iPad · Android · Windows · Mac",emoji:"⬛",art:"art-roblox",tag:"COMMUNITY-PLATTFORM",description:"Entdecke Millionen von Erlebnissen oder erschaffe mit Roblox Studio deine eigenen 3D-Welten. Roblox ist eine Plattform mit Inhalten vieler verschiedener Creator.",official:"https://www.roblox.com/download",website:"https://www.roblox.com/"},
+ {id:"minecraft",name:"Minecraft",developer:"Mojang Studios",category:"Abenteuer",price:"Kostenpflichtig",priceType:"paid",platforms:"iPhone · iPad · Android · Windows · Mac · Konsolen",emoji:"🟩",art:"art-minecraft",tag:"SANDBOX",description:"Erkunde eine offene Welt, sammle Ressourcen und baue fast alles, was du dir vorstellen kannst. Preis und Edition hängen von Gerät und Store ab.",official:"https://www.minecraft.net/download",website:"https://www.minecraft.net/"},
+ {id:"brawl-stars",name:"Brawl Stars",developer:"Supercell",category:"Action",price:"Kostenlos · In-App-Käufe",priceType:"free",platforms:"iPhone · iPad · Android",emoji:"⭐",art:"art-brawl",tag:"ACTION · MULTIPLAYER",description:"Schnelle Multiplayer-Kämpfe mit unterschiedlichen Spielmodi und Figuren. Das Spiel kann optionale In-App-Käufe enthalten.",official:"https://supercell.com/en/games/brawlstars/",website:"https://supercell.com/"},
+ {id:"among-us",name:"Among Us",developer:"Innersloth",category:"Multiplayer",price:"Je nach Plattform kostenpflichtig",priceType:"paid",platforms:"iPhone · iPad · Android · Windows · Mac · Konsolen",emoji:"🚀",art:"art-among",tag:"SOCIAL DEDUCTION",description:"Arbeite im Team an Aufgaben und finde heraus, wem an Bord vertraut werden kann. Preis und Verfügbarkeit unterscheiden sich je nach Plattform.",official:"https://www.innersloth.com/games/among-us/",website:"https://www.innersloth.com/"},
+ {id:"fortnite",name:"Fortnite",developer:"Epic Games",category:"Action",price:"Kostenlos · optionale Käufe",priceType:"free",platforms:"Windows · Mac (eingeschränkt) · Mobilgeräte je nach Region/Verfügbarkeit · Konsolen",emoji:"⚡",art:"art-fortnite",tag:"ACTION",description:"Eine große Spieleplattform mit verschiedenen Erlebnissen und Spielmodi. Verfügbarkeit und Installationsweg sind vom Gerät und der Region abhängig.",official:"https://www.fortnite.com/download",website:"https://www.fortnite.com/"},
+ {id:"fall-guys",name:"Fall Guys",developer:"Mediatonic / Epic Games",category:"Multiplayer",price:"Kostenlos · optionale Käufe",priceType:"free",platforms:"Windows · PlayStation · Xbox · Nintendo Switch",emoji:"🍬",art:"art-fallguys",tag:"PARTY · MULTIPLAYER",description:"Tritt in bunten Hindernis-Parcours und Party-Runden gegen andere Spieler an. Prüfe auf der offiziellen Seite die unterstützten Geräte.",official:"https://www.fallguys.com/",website:"https://www.fallguys.com/"},
+ {id:"creator-tools",name:"Roblox Studio",developer:"Roblox Corporation",category:"Kreativ",price:"Kostenlos",priceType:"free",platforms:"Windows · Mac",emoji:"🛠️",art:"art-roblox",tag:"GAME CREATION",description:"Das offizielle kostenlose Werkzeug zum Erstellen, Testen und Veröffentlichen eigener Roblox-Erlebnisse. Nicht direkt auf iPhone oder iPad verfügbar.",official:"https://create.roblox.com/docs/studio/setup",website:"https://create.roblox.com/"}
+];
+const grid=document.getElementById("gameGrid"), search=document.getElementById("searchInput"), count=document.getElementById("resultCount"), empty=document.getElementById("emptyState");
+let activeCategory="Alle";
+function renderGames(){
+ const term=search.value.trim().toLowerCase();
+ const filtered=games.filter(g=>(activeCategory==="Alle"||g.category===activeCategory|| (activeCategory==="Multiplayer"&&g.id==="brawl-stars"))&&[g.name,g.developer,g.category,g.description].join(" ").toLowerCase().includes(term));
+ grid.innerHTML=filtered.map(g=>`<article class="game-card" tabindex="0" role="button" aria-label="Details zu ${g.name}" data-game="${g.id}"><div class="game-art ${g.art}"><span class="art-tag">${g.tag}</span><span class="game-emoji">${g.emoji}</span><span class="art-word">${g.name.toUpperCase()}</span></div><div class="game-info"><h3>${g.name}</h3><div class="game-developer">${g.developer}</div><div class="game-meta"><span class="${g.priceType==="free"?"price-free":"price-paid"}">${g.price}</span><span class="card-arrow">↗</span></div></div></article>`).join("");
+ count.textContent=`${filtered.length} ${filtered.length===1?"SPIEL":"SPIELE"}`;
+ empty.classList.toggle("hidden",filtered.length!==0);
+ grid.classList.toggle("hidden",filtered.length===0);
+}
+function openGame(id){
+ const g=games.find(x=>x.id===id); if(!g)return;
+ const dialog=document.getElementById("gameDialog"),content=document.getElementById("dialogContent");
+ content.innerHTML=`<div class="dialog-art ${g.art}"><span class="game-emoji">${g.emoji}</span></div><div class="dialog-body"><div class="eyebrow">${g.tag}</div><h2>${g.name}</h2><div class="game-developer">Entwickler: ${g.developer}</div><p class="dialog-description">${g.description}</p><div class="detail-list"><div class="detail-item"><small>PREIS</small><strong>${g.price}</strong></div><div class="detail-item"><small>KATEGORIE</small><strong>${g.category}</strong></div><div class="detail-item" style="grid-column:1/-1"><small>PLATTFORMEN</small><strong>${g.platforms}</strong></div></div><div class="dialog-actions"><a class="button button-primary" href="${g.official}" target="_blank" rel="noopener noreferrer">Offizielle Seite / Installation ↗</a><a class="button button-ghost" href="${g.website}" target="_blank" rel="noopener noreferrer">Entwickler-Website ↗</a></div><p class="dialog-footnote">Du verlässt MAX PLAY und öffnest eine externe Seite des Herstellers. Preise, Altersfreigaben und Verfügbarkeit können sich ändern. Bitte prüfe die Angaben vor dem Installieren.</p></div>`;
+ dialog.showModal();
+}
+grid.addEventListener("click",e=>{const card=e.target.closest("[data-game]");if(card)openGame(card.dataset.game)});
+grid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-game]")){e.preventDefault();openGame(e.target.dataset.game)}});
+search.addEventListener("input",renderGames);
+document.getElementById("categoryFilters").addEventListener("click",e=>{const btn=e.target.closest("[data-category]");if(!btn)return;activeCategory=btn.dataset.category;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));renderGames()});
+document.getElementById("dialogClose").addEventListener("click",()=>document.getElementById("gameDialog").close());
+document.getElementById("gameDialog").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}));
+const menu=document.querySelector(".main-nav"),menuButton=document.getElementById("menuButton");
+menuButton.addEventListener("click",()=>{const open=menu.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open))});
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}));
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus()}if(e.key==="Escape"&&document.getElementById("gameDialog").open)document.getElementById("gameDialog").close()});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderGames();

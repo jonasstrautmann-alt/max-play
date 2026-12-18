@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="MAX PLAY – Entdecke Spiele, finde offizielle Downloads und werde selbst Creator.">
+  <title>MAX PLAY — PLAY. CREATE. SHARE.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MAX PLAY Startseite" data-home><span class="brand-mark">M</span><span>MAX<span class="brand-accent">PLAY</span><small>PLAY. CREATE. SHARE.</small></span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="#discover" data-nav="discover">Entdecken</a>
+      <a href="#creator" data-nav="creator">Max Creator</a>
+      <a href="#community" data-nav="community">Community</a>
+    </nav>
+    <button class="menu-button" id="menuButton" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    <a class="header-cta" href="#discover">Spiele entdecken <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> DEIN GAMING-UNIVERSUM</div>
+        <h1>FIND YOUR<br><span class="gradient-text">NEXT GAME.</span></h1>
+        <p>Entdecke spannende Spiele, finde offizielle Downloads und starte deine eigene Creator-Reise.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#discover">Spiele entdecken <span>→</span></a>
+          <a class="button button-ghost" href="#creator">Selbst entwickeln</a>
+        </div>
+        <div class="hero-stats"><div><strong>01</strong><span>Dein Game-Hub</span></div><i></i><div><strong>∞</strong><span>Neue Möglichkeiten</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Abstrakte Gaming-Grafik">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-core"><span class="core-symbol">✦</span><strong>MAX<br>PLAY</strong><small>LEVEL UP YOUR WORLD</small></div>
+        <div class="float-chip chip-one">🎮 <span>PLAY</span></div>
+        <div class="float-chip chip-two">⚡ <span>CREATE</span></div>
+        <div class="float-chip chip-three">🌐 <span>SHARE</span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span>OFFIZIELLE SPIELE</span><b>✦</b><span>ECHTE ENTWICKLER</span><b>✦</b><span>SICHERE QUELLEN</span><b>✦</b><span>FÜR DEINE GERÄTE</span>
+    </section>
+
+    <section class="section discover-section" id="discover">
+      <div class="section-heading">
+        <div><div class="eyebrow">DER MARKTPLATZ</div><h2>Entdecke <span class="gradient-text">Spiele.</span></h2><p>Finde dein nächstes Abenteuer.</p></div>
+        <span class="result-count" id="resultCount">0 SPIELE</span>
+      </div>
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Suche nach Spielen oder Entwicklern ..." autocomplete="off"><kbd>⌘ K</kbd></div>
+      <div class="filter-row" id="categoryFilters" aria-label="Kategorien">
+        <button class="filter active" data-category="Alle">Alle Spiele</button>
+        <button class="filter" data-category="Multiplayer">Multiplayer</button>
+        <button class="filter" data-category="Abenteuer">Abenteuer</button>
+        <button class="filter" data-category="Action">Action</button>
+        <button class="filter" data-category="Kreativ">Kreativ</button>
+      </div>
+      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>Keine Spiele gefunden</h3><p>Versuche einen anderen Suchbegriff oder wähle eine andere Kategorie.</p></div>
+    </section>
+
+    <section class="creator-section" id="creator">
+      <div class="creator-visual"><div class="creator-window"><div class="window-bar"><i></i><i></i><i></i><span>MAX CREATOR / STUDIO</span></div><div class="code-lines"><b>01</b><span class="code-purple">local</span> world = <span class="code-blue">Workspace</span><br><b>02</b><span class="code-purple">function</span> createAdventure()<br><b>03</b>&nbsp;&nbsp;print(<span class="code-green">"Your world. Your rules."</span>)<br><b>04</b><span class="code-purple">end</span><br><b>05</b>createAdventure()</div><div class="window-footer"><span>● READY TO CREATE</span><span>LU A</span></div></div><div class="creator-orb">✧</div></div>
+      <div class="creator-copy"><div class="eyebrow">DEINE IDEEN. DEINE WELT.</div><h2>Become a<br><span class="gradient-text">CREATOR.</span></h2><p>Du willst nicht nur spielen, sondern eigene Spiele entwickeln? Hier findest du den Einstieg in die Welt der Game-Entwicklung.</p>
+        <div class="creator-feature"><span>01</span><div><strong>Roblox Studio</strong><small>Erstelle eigene 3D-Erlebnisse für Roblox.</small></div><span class="feature-tag">KOSTENLOS</span></div>
+        <a class="button button-primary" href="https://create.roblox.com/docs/studio/setup" target="_blank" rel="noopener noreferrer">Roblox Studio entdecken ↗</a>
+        <p class="tiny-note">Hinweis: Roblox Studio ist offiziell für Windows und macOS verfügbar, nicht direkt für iPhone oder iPad.</p>
+      </div>
+    </section>
+
+    <section class="community-section" id="community">
+      <div class="community-copy"><div class="eyebrow">VON SPIELERN FÜR SPIELER</div><h2>Dein Spiel.<br><span class="gradient-text">Deine Bühne.</span></h2><p>In einer späteren Version kannst du eigene Projekte einreichen und der MAX-PLAY-Community präsentieren.</p><a class="button button-ghost" href="#community-info">So funktioniert's ↓</a></div>
+      <div class="community-card" id="community-info"><div class="community-icon">✦</div><span class="community-label">COMING IN A FUTURE UPDATE</span><h3>PLAYER<br>MADE.</h3><p>Spieler-entwickelte Projekte werden klar gekennzeichnet und vor einer Veröffentlichung geprüft.</p><div class="community-bottom"><span>COMMUNITY LAB</span><span>01 / 03</span></div></div>
+    </section>
+
+    <section class="safety-note"><span>ⓘ</span><p><strong>Original statt Fake:</strong> MAX PLAY verlinkt auf offizielle Seiten der Spielehersteller. Wir hosten keine fremden Installationsdateien. Preise und Verfügbarkeit können sich je nach Gerät und Region unterscheiden.</p></section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#" data-home><span class="brand-mark">M</span><span>MAX<span class="brand-accent">PLAY</span><small>PLAY. CREATE. SHARE.</small></span></a><span>© <span id="year"></span> MAX PLAY · Dein Gaming-Universum</span><a href="#home">Zurück nach oben ↑</a></footer>
+
+  <dialog class="game-dialog" id="gameDialog"><button class="dialog-close" id="dialogClose" aria-label="Schließen">×</button><div id="dialogContent"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
